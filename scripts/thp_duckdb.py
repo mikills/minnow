@@ -160,8 +160,10 @@ def main():
             raise RuntimeError(f"unexpected memory/runtime override: {key}")
     root = args.root.resolve()
     engines = {label: json.loads((root / "thp" / f"{label}.engine.json").read_text()) for label in LABELS}
-    if any(engine.get("version") != VERSIONS[label] or not engine.get("source") for label, engine in engines.items()):
-        raise RuntimeError(f"expected released 1.5.0 and 2.0.0: {engines}")
+    if (engines["candidate"].get("version") != "v2.0.1"
+            or engines["baseline"].get("version") not in ("v1.5.0", "v2.0.0", "v2.0.1")
+            or any(not engine.get("source") for engine in engines.values())):
+        raise RuntimeError(f"expected released baseline and 2.0.1 candidate: {engines}")
     collect(root, engines, dict(os.environ))
 
 
