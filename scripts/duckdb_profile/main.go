@@ -451,8 +451,8 @@ func validateParserControl(parser, version string) error {
 	if parser == "" {
 		return nil
 	}
-	if (parser != "peg" && parser != "legacy") || version != "v2.0.0" {
-		return fmt.Errorf("parser comparison requires peg or legacy and stable v2.0.0")
+	if (parser != "peg" && parser != "legacy") || version != "v2.0.1" {
+		return fmt.Errorf("parser comparison requires peg or legacy and stable v2.0.1")
 	}
 	return nil
 }

@@ -13,7 +13,7 @@ from profile_duckdb import run, validate_probe
 
 MODES = ("core", "vss", "fts", "configured", "ingest")
 LABELS = ("baseline", "candidate")
-VERSIONS = {"baseline": "v1.5.0", "candidate": "v2.0.0"}
+VERSIONS = {"baseline": "v1.5.0", "candidate": "v2.0.1"}
 JE_KEYS = {"allocated", "active", "metadata", "resident", "mapped", "retained"}
 POINTS = (("initial", 0), ("open", 0), ("load_vss", 0), ("load_fts", 0), ("append", -1),
           ("hnsw", 0), ("fts_index", 0), ("checkpoint", 0),
@@ -132,8 +132,13 @@ def report(records, errors, finished):
             rows = [r for r in records if r["label"] == label and r["data"]["mode"] == mode]
             if len(rows) != 3 or {r["round"] for r in rows} != {0, 1, 2}:
                 break
-            drops = [(select_sample(r["data"], "after_gc", 0)["os_kib"]["Rss"] -
-                      select_sample(r["data"], "after_jemalloc_purge", 0)["os_kib"]["Rss"]) * 1024 for r in rows]
+            drops = []
+            for r in rows:
+                before = select_sample(r["data"], "after_gc", 0)
+                after = select_sample(r["data"], "after_jemalloc_purge", 0)
+                if before is None or after is None:
+                    raise RuntimeError(f"missing purge samples for {label} {mode}")
+                drops.append((before["os_kib"]["Rss"] - after["os_kib"]["Rss"]) * 1024)
             values.append(mib(statistics.median(drops)))
         if len(values) == 2:
             lines.append(f"| {mode} | " + " | ".join(values) + " |")

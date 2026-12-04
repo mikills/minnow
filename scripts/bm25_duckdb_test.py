@@ -42,7 +42,7 @@ class BM25Test(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "bm25").mkdir()
-            (root / "bm25/candidate.engine.json").write_text(json.dumps({"version": "v2.0.0", "source": "test"}))
+            (root / "bm25/candidate.engine.json").write_text(json.dumps({"version": "v2.0.1", "source": "test"}))
             env = {"GITHUB_ACTIONS": "true", "RUNNER_ENVIRONMENT": "github-hosted", "GITHUB_STEP_SUMMARY": str(root / "step.md")}
             calls = []
 

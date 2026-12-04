@@ -85,8 +85,8 @@ jobs:
             )
           done
           (cd baseline/extensions/v1.5.0/linux_amd64 && sha256sum *.duckdb_extension) > thp/baseline.extensions.sha256
-          (cd candidate/extensions/v2.0.0 && sha256sum -c SHA256SUMS)
-          (cd candidate/extensions/v2.0.0/linux_amd64 && sha256sum *.duckdb_extension) > thp/candidate.extensions.sha256
+          (cd candidate/extensions/v2.0.1 && sha256sum -c SHA256SUMS)
+          (cd candidate/extensions/v2.0.1/linux_amd64 && sha256sum *.duckdb_extension) > thp/candidate.extensions.sha256
           (cd candidate && go test -p=1 -parallel=1 -timeout=1m -run '^TestMemory$' ./scripts/duckdb_profile)
       - name: Compare process THP policies in fresh sequential processes
         run: python3 candidate/scripts/thp_duckdb.py --root "$GITHUB_WORKSPACE"
@@ -147,9 +147,9 @@ jobs:
           go test -p=1 -c -o "$GITHUB_WORKSPACE/results/candidate.test" ./sim
           go test -p=1 -c -o "$GITHUB_WORKSPACE/results/candidate-query.test" ./kb/duckdb
           go build -p=1 -o "$GITHUB_WORKSPACE/results/candidate-probe" ./scripts/duckdb_compat
-          ../results/candidate-probe -expect v2.0.0 > ../results/candidate.engine.json
+          ../results/candidate-probe -expect v2.0.1 > ../results/candidate.engine.json
           cp ../results/candidate.engine.json ../results/baseline.engine.json
-          (cd extensions/v2.0.0 && sha256sum -c SHA256SUMS)
+          (cd extensions/v2.0.1 && sha256sum -c SHA256SUMS)
           go test -p=1 -parallel=1 -count=1 -run '^(TestRuntime|TestExtensions|TestAppender)$' \
             ./kb/duckdb ./kb/duckdb/internal/connection
           sha256sum ../results/candidate.test ../results/candidate-query.test \

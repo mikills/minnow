@@ -24,14 +24,14 @@ def cgroup_fixture():
 
 class ComparisonTest(unittest.TestCase):
     def test_engine_modes(self):
-        stable = {"mode": "probe", "version": "v2.0.0", "source": "stable-source"}
+        stable = {"mode": "probe", "version": "v2.0.1", "source": "stable-source"}
         engines = {"baseline": dict(stable, version="v1.5.0"), "candidate": stable}
         validate_engines(engines)
         with self.assertRaisesRegex(RuntimeError, "identical stable"):
             validate_engines(engines, same_engine=True)
         engines["baseline"] = dict(stable)
         validate_engines(engines, same_engine=True)
-        with self.assertRaisesRegex(RuntimeError, "expected pre-2.0"):
+        with self.assertRaisesRegex(RuntimeError, "expected pre-2.0.1"):
             validate_engines(engines)
         engines["baseline"]["source"] = "different-source"
         with self.assertRaisesRegex(RuntimeError, "identical stable"):
@@ -64,10 +64,10 @@ class ComparisonTest(unittest.TestCase):
         self.assertEqual(summary["baseline"]["elapsed_s"], 3 * len(WORKLOADS))
         self.assertEqual(summary["candidate"]["passed"], len(SEEDS) * len(WORKLOADS))
         self.assertEqual(summary["candidate"]["rss_mib"], 128)
-        text = report(summary, {"baseline": {"version": "v1.5.0"}, "candidate": {"version": "v2.0.0"}})
+        text = report(summary, {"baseline": {"version": "v1.5.0"}, "candidate": {"version": "v2.0.1"}})
         self.assertIn("| change |", text)
         self.assertIn("+0.0%", text)
-        same_engine = report(summary, {label: {"version": "v2.0.0"} for label in summary}, same_engine=True)
+        same_engine = report(summary, {label: {"version": "v2.0.1"} for label in summary}, same_engine=True)
         self.assertIn("same-engine revision comparison", same_engine)
         with self.assertRaises(RuntimeError):
             aggregate(records[:-1])
@@ -203,7 +203,7 @@ class ComparisonTest(unittest.TestCase):
             root = Path(directory)
             results = root / "results"
             results.mkdir()
-            engine = {"version": "v2.0.0", "source": "stable"}
+            engine = {"version": "v2.0.1", "source": "stable"}
             for label in ("baseline", "candidate"):
                 (results / f"{label}.engine.json").write_text(json.dumps(engine))
                 (results / f"{label}.sha").write_text(label)
@@ -272,6 +272,7 @@ class ComparisonTest(unittest.TestCase):
                         self.assertIn("finished", incoming)
                         if (failure == "write" and target.name == "measurements.json"
                                 and len(incoming["measurements"]) == 1 and not writes):
+                            assert previous is not None
                             self.assertEqual(previous["measurements"], [])
                             writes.append("interrupted")
                             raise OSError("interrupted atomic replacement")

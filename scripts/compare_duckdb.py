@@ -9,6 +9,7 @@ import re
 import signal
 import statistics
 import subprocess
+from typing import Any
 
 
 SEEDS = (1, 2, 3, 7, 42, 100)
@@ -192,12 +193,12 @@ def aggregate(records):
 
 def validate_engines(engines, same_engine=False):
     if same_engine:
-        if (engines["baseline"]["version"] != "v2.0.0"
+        if (engines["baseline"]["version"] != "v2.0.1"
                 or not engines["baseline"].get("source")
                 or engines["candidate"] != engines["baseline"]):
-            raise RuntimeError(f"same-engine comparison requires identical stable 2.0 engine probes, got {engines}")
-    elif engines["candidate"]["version"] != "v2.0.0" or engines["baseline"]["version"] == "v2.0.0":
-        raise RuntimeError(f"expected pre-2.0 base vs stable 2.0, got {engines}")
+            raise RuntimeError(f"same-engine comparison requires identical stable 2.0.1 engine probes, got {engines}")
+    elif engines["candidate"]["version"] != "v2.0.1" or engines["baseline"]["version"] == "v2.0.1":
+        raise RuntimeError(f"expected pre-2.0.1 base vs stable 2.0.1, got {engines}")
 
 
 def report(summary, engines, same_engine=False):
@@ -300,7 +301,7 @@ def collect_thp(root, engines, env, cgroup):
     results = root / "results"
     records, queries, errors = [], [], []
     finished = integrity = cgroup_verified = workloads_complete = False
-    cgroup_evidence = {"path": str(cgroup)}
+    cgroup_evidence: dict[str, Any] = {"path": str(cgroup)}
     expected_sim, expected_query = 6 * len(WORKLOADS), 6 * len(QUERY_CASES)
 
     def write(path, text):

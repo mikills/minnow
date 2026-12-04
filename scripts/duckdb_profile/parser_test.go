@@ -9,10 +9,10 @@ func TestParser(t *testing.T) {
 			parser, version string
 			valid           bool
 		}{
-			{"", "v1.5.0", true}, {"", "v2.0.0", true},
-			{"peg", "v2.0.0", true}, {"legacy", "v2.0.0", true},
-			{"legacy", "v1.5.0", false}, {"peg", "v2.0.0-dev", false},
-			{"unknown", "v2.0.0", false},
+			{"", "v1.5.0", true}, {"", "v2.0.1", true},
+			{"peg", "v2.0.1", true}, {"legacy", "v2.0.1", true},
+			{"legacy", "v1.5.0", false}, {"peg", "v2.0.1-dev", false},
+			{"unknown", "v2.0.1", false},
 		} {
 			if err := validateParserControl(tc.parser, tc.version); (err == nil) != tc.valid {
 				t.Fatalf("parser=%q version=%q: %v", tc.parser, tc.version, err)

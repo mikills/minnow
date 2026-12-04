@@ -1,9 +1,9 @@
-# DuckDB 2.0.0 offline extensions
+# DuckDB 2.0.1 offline extensions
 
 These signed binaries are downloaded from DuckDB's official extension repository:
 
 ```text
-https://extensions.duckdb.org/v2.0.0/<platform>/<name>.duckdb_extension.gz
+https://extensions.duckdb.org/v2.0.1/<platform>/<name>.duckdb_extension.gz
 ```
 
 Platforms: `osx_arm64`, `linux_amd64`. Names: `fts`, `vss`, `httpfs`.

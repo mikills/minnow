@@ -27,10 +27,12 @@ def schedule():
 
 
 def validate(data, mode, label, policy, engine):
-    validate_memory(data, mode, VERSIONS[label])
+    expected_versions = ("v1.5.0", "v2.0.0", "v2.0.1") if label == "baseline" else ("v2.0.1",)
+    if engine.get("version") not in expected_versions or not engine.get("source"):
+        raise RuntimeError("engine/THP/security/limit verification mismatch")
+    validate_memory(data, mode, engine["version"])
     opens = 1 if mode == "ingest" else 20
-    if (engine.get("version") != VERSIONS[label] or not engine.get("source")
-            or data.get("source") != engine["source"] or data.get("error") or data.get("parser")
+    if (data.get("source") != engine["source"] or data.get("error") or data.get("parser")
             or policy not in POLICIES or data.get("thp_policy") != policy or data.get("thp_checks") != 2 * opens
             or bool(data.get("thp_ingest_checked")) != (mode == "ingest")):
         raise RuntimeError("engine/THP/security/limit verification mismatch")
@@ -129,7 +131,7 @@ def collect(root, engines, env):
                 home.mkdir()
                 command = [str(results / "thp-exec"), policy, str(results / f"{label}-profile"),
                            "-mode", mode, "-iterations", "20", "-extensions", str(root / label / "extensions"),
-                           "-expect", VERSIONS[label], "-memory-attribution", "-thp-policy", policy]
+                           "-expect", engines[label]["version"], "-memory-attribution", "-thp-policy", policy]
                 run(command, prefix, root / label, dict(env, **CONTROLS, HOME=str(home)), timeout=120)
                 data = json.loads(Path(str(prefix) + ".out").read_text())
                 record = {"label": label, "policy": policy, "round": index, "data": data}
@@ -160,8 +162,10 @@ def main():
             raise RuntimeError(f"unexpected memory/runtime override: {key}")
     root = args.root.resolve()
     engines = {label: json.loads((root / "thp" / f"{label}.engine.json").read_text()) for label in LABELS}
-    if any(engine.get("version") != VERSIONS[label] or not engine.get("source") for label, engine in engines.items()):
-        raise RuntimeError(f"expected released 1.5.0 and 2.0.0: {engines}")
+    if (engines["candidate"].get("version") != "v2.0.1"
+            or engines["baseline"].get("version") not in ("v1.5.0", "v2.0.0", "v2.0.1")
+            or any(not engine.get("source") for engine in engines.values())):
+        raise RuntimeError(f"expected released baseline and 2.0.1 candidate: {engines}")
     collect(root, engines, dict(os.environ))
 
 

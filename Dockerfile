@@ -24,7 +24,7 @@ RUN apt-get update \
 
 COPY --from=build /out/minnow /usr/local/bin/minnow
 COPY --from=build /out/minnow-exec /usr/local/bin/minnow-exec
-COPY --chown=minnow:minnow extensions/v2.0.0/linux_amd64/ /opt/minnow/extensions/v2.0.0/linux_amd64/
+COPY --chown=minnow:minnow extensions/v2.0.1/linux_amd64/ /opt/minnow/extensions/v2.0.1/linux_amd64/
 COPY --chown=minnow:minnow deploy/docker/minnow.yaml /etc/minnow/minnow.yaml
 COPY --chown=minnow:minnow deploy/docker/minnow.yaml /etc/minnow/minnow.openai.yaml
 COPY --chown=minnow:minnow deploy/docker/minnow.ollama.yaml /etc/minnow/minnow.ollama.yaml

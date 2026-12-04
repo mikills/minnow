@@ -63,8 +63,8 @@ def collect(root, env):
     require_ci(env)
     results = root / "bm25"
     engine = json.loads((results / "candidate.engine.json").read_text())
-    if engine.get("version") != "v2.0.0" or not engine.get("source"):
-        raise RuntimeError("expected stable 2.0 engine metadata")
+    if engine.get("version") != "v2.0.1" or not engine.get("source"):
+        raise RuntimeError("expected stable 2.0.1 engine metadata")
     records, errors = [], []
     finished = False
 
