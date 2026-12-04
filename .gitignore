@@ -36,3 +36,7 @@ todo.md
 
 # Local native-library caches from earlier builds
 /.cache/duckdb/
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]
