@@ -28,7 +28,7 @@ jobs:
           go-version-file: go.mod
 
       - name: Verify bundled extension checksums
-        working-directory: extensions/v2.0.0
+        working-directory: extensions/v2.0.1
         run: sha256sum -c SHA256SUMS
 
       - name: Build

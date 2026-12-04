@@ -101,12 +101,12 @@ jobs:
         if: steps.engines.outputs.compare == 'true'
         run: |
           set -euo pipefail
-          (cd candidate/extensions/v2.0.0 && sha256sum -c SHA256SUMS)
-          results/candidate-probe -expect v2.0.0
+          (cd candidate/extensions/v2.0.1 && sha256sum -c SHA256SUMS)
+          results/candidate-probe -expect v2.0.1
           results/baseline-probe -mode write -file "$RUNNER_TEMP/legacy.duckdb" \
             -extensions "$GITHUB_WORKSPACE/baseline/extensions"
           results/candidate-probe -mode read -file "$RUNNER_TEMP/legacy.duckdb" \
-            -extensions "$GITHUB_WORKSPACE/candidate/extensions" -expect v2.0.0
+            -extensions "$GITHUB_WORKSPACE/candidate/extensions" -expect v2.0.1
           cd candidate
           go test -p=1 -parallel=1 -count=1 -run '^(TestRuntime|TestExtensions|TestAppender)$' \
             ./kb/duckdb ./kb/duckdb/internal/connection

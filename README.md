@@ -89,7 +89,7 @@ The default config at `./minnow.yaml` is sufficient for local development (embed
 
 ### DuckDB 2.0
 
-This checkout uses **DuckDB v2.0.0**, bundled by `duckdb-go v2.20000.0`.
+This checkout uses **DuckDB v2.0.1**, bundled by `duckdb-go v2.20001.0`.
 Standard `go build`, `go test`, and `go install` work without custom linking.
 The first build downloads native Go modules from `go.duckdb.org`; restricted
 module proxies must allow that origin. Subsequent builds can use the module cache.

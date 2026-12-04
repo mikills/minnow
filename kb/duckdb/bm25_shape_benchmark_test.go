@@ -85,7 +85,7 @@ func BenchmarkBM25Shape(b *testing.B) {
 					}
 					var version string
 					require.NoError(b, sc.QueryRowContext(ctx, "SELECT version()").Scan(&version))
-					require.Equal(b, "v2.0.0", version)
+					require.Equal(b, "v2.0.1", version)
 				}
 				check()
 				defer check()

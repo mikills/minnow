@@ -11,7 +11,7 @@ from parser_duckdb import MODES, SETTINGS, collect, report, schedule, validate
 from profile_duckdb_test import configured, query_split
 
 
-ENGINE = {"version": "v2.0.0", "source": "test-source"}
+ENGINE = {"version": "v2.0.1", "source": "test-source"}
 
 
 def fixture(parser="peg", mode="configured"):

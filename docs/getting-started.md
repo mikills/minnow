@@ -112,7 +112,7 @@ them.
 - CGO-capable environment for the DuckDB driver.
 - DuckDB extensions in `extensions/` (shipped with the repo; no network access needed by default).
 
-This checkout pins **DuckDB v2.0.0** through the stable Go driver. Standard Go
+This checkout pins **DuckDB v2.0.1** through the stable Go driver. Standard Go
 commands and Make targets use its bundled native libraries; no linking wrapper
 is needed. The first module download requires access to `go.duckdb.org`.
 Offline `vss`, `fts`, and `httpfs` bundles are supplied for macOS ARM64 and Linux

@@ -17,7 +17,7 @@ import (
 const DefaultExtensionDir = "extensions"
 
 // NativeVersion matches the engine bundled by duckdb-go and our offline extensions.
-const NativeVersion = "v2.0.0"
+const NativeVersion = "v2.0.1"
 
 func ResolveExtensionDir() string {
 	dir, err := os.Getwd()

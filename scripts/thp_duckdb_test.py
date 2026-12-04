@@ -42,7 +42,7 @@ class THPTest(unittest.TestCase):
         self.assertEqual(pairs(records + [records[0]], "core", "baseline"), [])
         text = report(records, [], True)
         self.assertNotIn("Incomplete", text)
-        self.assertIn("| core | v2.0.0 | AnonHugePages | 2.00 | 0.00 | -100.0% |", text)
+        self.assertIn("| core | v2.0.1 | AnonHugePages | 2.00 | 0.00 | -100.0% |", text)
         self.assertIn("| core | +0.00 | +0.00 |", text)
         self.assertIn("Incomplete", report(records[1:], [], True))
 

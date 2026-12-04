@@ -13,7 +13,7 @@ from profile_duckdb import SPLIT_CASES, SPLIT_STAGES, has_hnsw, run, validate_pr
 
 PARSERS = ("peg", "legacy")
 MODES = {"core": 20, "configured": 20, "ingest": 20, "query_split": 300}
-VERSION = "v2.0.0"
+VERSION = "v2.0.1"
 SETTINGS = {"allow_unsigned_extensions": "false", "autoload_known_extensions": "false",
             "autoinstall_known_extensions": "false", "threads": "1", "memory_limit": "122.0 MiB",
             "legacy_parser_loaded": "true", "allow_parser_override_extension": "strict"}

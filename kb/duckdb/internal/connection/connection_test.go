@@ -21,7 +21,7 @@ func TestRuntime(t *testing.T) {
 		var version, sourceID, codename string
 		require.NoError(t, db.QueryRowContext(t.Context(), `PRAGMA version`).Scan(&version, &sourceID, &codename))
 		require.Equal(t, NativeVersion, version)
-		require.Equal(t, "d54cbbe3df", sourceID)
+		require.Equal(t, "8d78114e90", sourceID)
 		t.Logf("DuckDB %s (%s)", version, sourceID)
 	})
 

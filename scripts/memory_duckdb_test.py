@@ -12,7 +12,7 @@ from memory_duckdb import (JE_KEYS, LABELS, MODES, VERSIONS, main, report,
                            schedule, validate)
 
 
-def fixture(mode="configured", version="v2.0.0"):
+def fixture(mode="configured", version="v2.0.1"):
     stages = ["initial"]
     for _ in range(1 if mode == "ingest" else 20):
         stages += ["open"]
@@ -79,7 +79,7 @@ class MemoryTest(unittest.TestCase):
             data = fixture()
             mutation(data)
             with self.subTest(data=data), self.assertRaises(RuntimeError):
-                validate(data, "configured", "v2.0.0")
+                validate(data, "configured", "v2.0.1")
 
     def test_report(self):
         records = [{"label": label, "round": index, "data": fixture(mode, VERSIONS[label])}
