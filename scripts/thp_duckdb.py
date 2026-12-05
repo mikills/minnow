@@ -77,6 +77,8 @@ def report(records, errors, finished):
             for key in ("Rss", "Anonymous", "AnonHugePages", "Go-mapped RSS", "Go-mapped huge pages", "unclassified anonymous RSS"):
                 def memory(data):
                     sample = select_sample(data, "after_gc", 0)
+                    if sample is None:
+                        raise RuntimeError(f"missing after_gc sample for {label} {mode}")
                     if key.startswith("Go-mapped"):
                         field = "rss_kib" if key == "Go-mapped RSS" else "anon_huge_pages_kib"
                         return sum(v[field] for k, v in sample["mappings"].items() if k.startswith("[anon: Go:")) / 1024
@@ -92,9 +94,14 @@ def report(records, errors, finished):
         baseline, candidate = (pairs(records, mode, label) for label in LABELS)
         if not baseline or not candidate:
             continue
-        deltas = [statistics.median((select_sample(b[p], "after_gc", 0)["os_kib"]["Rss"] -
-                                     select_sample(a[p], "after_gc", 0)["os_kib"]["Rss"]) / 1024
-                                    for a, b in zip(baseline, candidate)) for p in range(2)]
+        def rss_delta(a, b, policy_index):
+            after_b = select_sample(b[policy_index], "after_gc", 0)
+            after_a = select_sample(a[policy_index], "after_gc", 0)
+            if after_b is None or after_a is None:
+                raise RuntimeError(f"missing after_gc sample for {mode}")
+            return (after_b["os_kib"]["Rss"] - after_a["os_kib"]["Rss"]) / 1024
+
+        deltas = [statistics.median(rss_delta(a, b, p) for a, b in zip(baseline, candidate)) for p in range(2)]
         lines.append(f"| {mode} | {deltas[0]:+.2f} | {deltas[1]:+.2f} |")
     lines += ["", "RSS is resident memory, not live allocations or proof of a leak. Huge-page and RSS counters overlap.",
               "smaps and smaps_rollup are sequential snapshots, so their totals need not match exactly.",
